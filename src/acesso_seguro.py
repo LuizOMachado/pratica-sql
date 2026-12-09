@@ -1,6 +1,7 @@
+from pathlib import Path
 import sqlite3
 
-DB_PATH = "ecommerce.db"
+DB_PATH = str(Path(__file__).resolve().parent.parent / 'data' / 'ecommerce.db')
 
 
 def buscar_top_produtos_por_pais(pais: str, limite: int = 5) -> list[dict]:

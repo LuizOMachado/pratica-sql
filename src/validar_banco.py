@@ -1,6 +1,7 @@
+from pathlib import Path
 import sqlite3
 
-conn = sqlite3.connect("ecommerce.db")
+conn = sqlite3.connect(str(Path(__file__).resolve().parent.parent / 'data' / 'ecommerce.db'))
 conn.execute("PRAGMA foreign_keys = ON;")
 cur = conn.cursor()
 

@@ -1,3 +1,4 @@
+from pathlib import Path
 import sqlite3
 import sys
 import pandas as pd
@@ -13,7 +14,7 @@ with open(arquivo_sql, "r", encoding="utf-8") as f:
 
 queries = [q.strip() for q in conteudo.split(";") if q.strip()]
 
-conn = sqlite3.connect("ecommerce.db")
+conn = sqlite3.connect(str(Path(__file__).resolve().parent.parent / 'data' / 'ecommerce.db'))
 cur = conn.cursor()
 
 for i, query in enumerate(queries, start=1):

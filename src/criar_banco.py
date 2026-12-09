@@ -1,8 +1,9 @@
+from pathlib import Path
 import sqlite3
 import pandas as pd
 
 # 1. Extração e limpeza inicial do CSV
-df = pd.read_csv("data.csv", encoding="latin1")
+df = pd.read_csv(str(Path(__file__).resolve().parent.parent / 'data' / 'data.csv'), encoding="latin1")
 
 # Mantém vendas válidas e cancelamentos (descarta preços zerados ou ajustes contábeis)
 df_valido = df[(df["UnitPrice"] > 0) & (df["Quantity"] != 0)].copy()
@@ -47,7 +48,7 @@ itens_df = df_valido[["InvoiceNo", "StockCode", "Quantity", "UnitPrice"]].rename
 )
 
 # 3. Criação do banco SQLite e definição das tabelas (DDL)
-conn = sqlite3.connect("ecommerce.db")
+conn = sqlite3.connect(str(Path(__file__).resolve().parent.parent / 'data' / 'ecommerce.db'))
 conn.execute("PRAGMA foreign_keys = ON;")
 
 conn.executescript("""
